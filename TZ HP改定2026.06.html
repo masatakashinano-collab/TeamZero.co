@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="「ひとり情シス」「兼任で限界」などの情シス不足を根本から解決するTeamZero。インフラ構築、ネットワーク設計、セキュリティ脆弱性診断、PCキッティングまでIT課題をワンストップでサポートします。">
+    <meta name="keywords" content="株式会社TeamZero, teamzero, 情シス, 情シス不足, ネットワーク, インフラ, セキュリティ">
+    <title>情シス不足を根本から解決する</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F172A', /* ディープネイビー：知性とプロ意識 */
+                            slate: '#334155', /* ミッドグレー：可読性の高いメインテキスト */
+                            gold: '#B8924E', /* シャンパンゴールド：上品なアクセント */
+                            goldLight: '#FAF6F0', /* 極めて薄いゴールド */
+                            bgLight: '#FAF9F6', /* 高品質なシルキーホワイト */
+                            cardBg: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Helvetica Neue"', 'Arial', '"Hiragino Kaku Gothic ProN"', '"Hiragino Sans"', 'Meiryo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #334155;
+            overflow-x: hidden;
+        }
+        /* プレミアムかつ静的な影（ギラギラさせず、エレガントな奥行きを出す） */
+        .premium-shadow {
+            box-shadow: 0 15px 45px -15px rgba(15, 23, 42, 0.04);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-shadow-hover:hover {
+            box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.08);
+            transform: translateY(-4px);
+        }
+        /* 洗練された極細のボーダー */
+        .premium-border {
+            border: 1px solid rgba(15, 23, 42, 0.05);
+        }
+        
+        /* スクロール連動アニメーション用の基本設定 */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 診断結果リングの上品な発光アニメーション */
+        @keyframes pulse-gold {
+            0%, 100% { border-color: rgba(184, 146, 78, 0.3); box-shadow: 0 0 0 0 rgba(184, 146, 78, 0.1); }
+            50% { border-color: rgba(184, 146, 78, 0.8); box-shadow: 0 0 20px 5px rgba(184, 146, 78, 0.2); }
+        }
+        .pulse-gold-active {
+            animation: pulse-gold 3s infinite ease-in-out;
+        }
+
+        /* アコーディオンのなめらかな高さトランジション用 */
+        .faq-transition {
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, padding 0.4s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold/20 selection:text-brand-navy">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-brand-bgLight/80 backdrop-blur-md border-b border-slate-200/20" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer group">
+                <div class="w-10 h-10 rounded-xl bg-brand-navy flex items-center justify-center text-white transition-all duration-500 group-hover:bg-brand-gold group-hover:scale-105 shadow-sm">
+                    <i data-lucide="cpu" class="w-5 h-5 text-white transition-transform duration-500 group-hover:rotate-12"></i>
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-wider text-brand-navy block leading-none transition-colors duration-300 group-hover:text-brand-gold">TeamZero</span>
+                    <span class="text-[9px] font-semibold text-brand-gold tracking-widest uppercase mt-0.5 block">IT SUPPORT PARTNER</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#why-us" class="text-xs font-semibold tracking-wider text-slate-500 hover:text-brand-navy transition-all duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-brand-gold hover:after:w-full after:transition-all after:duration-300">私たちの強み</a>
+                <a href="#services" class="text-xs font-semibold tracking-wider text-slate-500 hover:text-brand-navy transition-all duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-brand-gold hover:after:w-full after:transition-all after:duration-300">サービス領域</a>
+                <a href="#diagnose" class="text-xs font-semibold tracking-wider text-slate-500 hover:text-brand-navy transition-all duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-brand-gold hover:after:w-full after:transition-all after:duration-300">IT不足度診断</a>
+                <a href="#flow" class="text-xs font-semibold tracking-wider text-slate-500 hover:text-brand-navy transition-all duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-brand-gold hover:after:w-full after:transition-all after:duration-300">ご支援フロー</a>
+                <a href="#faq" class="text-xs font-semibold tracking-wider text-slate-500 hover:text-brand-navy transition-all duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-brand-gold hover:after:w-full after:transition-all after:duration-300">よくある質問</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-6 h-11 text-xs font-bold tracking-wider rounded-lg text-white bg-brand-navy hover:bg-brand-gold transition-all duration-500 transform hover:-translate-y-0.5 shadow-sm hover:shadow-md">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2"></i> 無料個別相談
+                </a>
+                <button class="md:hidden text-brand-navy p-2 focus:outline-none transition-transform active:scale-95" id="mobileMenuBtn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-brand-navy/30 backdrop-blur-sm hidden transition-opacity duration-300">
+        <div class="fixed right-0 top-0 bottom-0 w-4/5 max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between transform transition-transform duration-300">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+                    <span class="font-bold text-sm tracking-wider text-brand-navy">メニュー</span>
+                    <button id="closeMenuBtn" class="text-slate-400 hover:text-brand-navy"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <nav class="mt-8 flex flex-col space-y-4">
+                    <a href="#why-us" class="text-sm font-semibold text-slate-600 hover:text-brand-navy py-2 block">私たちの強み</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-brand-navy py-2 block">サービス領域</a>
+                    <a href="#diagnose" class="text-sm font-semibold text-slate-600 hover:text-brand-navy py-2 block">IT不足度診断</a>
+                    <a href="#flow" class="text-sm font-semibold text-slate-600 hover:text-brand-navy py-2 block">ご支援フロー</a>
+                    <a href="#faq" class="text-sm font-semibold text-slate-600 hover:text-brand-navy py-2 block">よくある質問</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-slate-100">
+                <a href="#contact" class="w-full flex items-center justify-center px-5 h-12 text-xs font-bold tracking-wider rounded-lg text-white bg-brand-navy">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2"></i> 無料個別相談
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-brand-bgLight">
+        <!-- Interactive Canvas Background -->
+        <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-auto opacity-30 z-0"></canvas>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left pointer-events-auto">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-navy/5 text-xs font-semibold tracking-widest text-brand-navy transition-all duration-300 hover:bg-brand-navy/10">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-ping"></span>
+                        <span>SOLUTIONS BY TeamZero</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-brand-navy">
+                        情シス不足を<br>
+                        <span class="text-brand-gold">根本から解決する</span>
+                    </h1>
+
+                    <p class="text-base text-slate-500 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        「ひとり情シス」「兼任で限界」「何から手をつければいいか分からない」…<br>
+                        その悩み、私たちの豊富なエンジニア、高度な技術、そして蓄積された実績で全て解決します。
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-6">
+                        <a href="#contact" class="w-full sm:w-auto flex items-center justify-center px-8 h-14 rounded-lg text-white bg-brand-navy hover:bg-brand-gold font-bold text-xs tracking-wider transition-all duration-300 shadow-md transform hover:-translate-y-0.5">
+                            解決策を相談する（無料） <i data-lucide="chevron-right" class="w-4 h-4 ml-2 animate-pulse"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto flex items-center justify-center px-8 h-14 rounded-lg bg-white premium-border hover:bg-slate-50 font-bold text-xs tracking-wider text-slate-600 transition-colors">
+                            対応領域を見る
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual: Interactive Dashboard Concept -->
+                <div class="lg:col-span-5 relative pointer-events-auto">
+                    <div class="relative mx-auto max-w-[450px] lg:max-w-none transform transition-all duration-700 hover:rotate-1">
+                        <!-- Premium Clean Card UI -->
+                        <div class="relative bg-white rounded-2xl premium-border p-6 md:p-8 premium-shadow">
+                            <div class="flex items-center justify-between mb-8 border-b border-slate-100 pb-4">
+                                <span class="text-xs font-semibold tracking-wider text-brand-navy">TeamZero // サポートステータス</span>
+                                <span class="flex items-center text-xs font-bold text-emerald-600">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2 relative">
+                                        <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                                    </span> 
+                                    オンライン
+                                </span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl bg-slate-50/50 flex items-center justify-between transition-all duration-300 hover:bg-slate-100/80">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="shield-alert" class="w-4 h-4"></i></div>
+                                        <div>
+                                            <p class="text-[11px] text-slate-400">社内セキュリティ対策</p>
+                                            <p class="text-xs font-bold text-brand-navy">脆弱性をすべて検出・改善</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Secure</span>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-slate-50/50 flex items-center justify-between transition-all duration-300 hover:bg-slate-100/80">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="users" class="w-4 h-4"></i></div>
+                                        <div>
+                                            <p class="text-[11px] text-slate-400">ITヘルプデスク</p>
+                                            <p class="text-xs font-bold text-brand-navy">社員からの問い合わせ1次対応</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Active</span>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-slate-50/50 flex items-center justify-between transition-all duration-300 hover:bg-slate-100/80">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="refresh-cw" class="w-4 h-4"></i></div>
+                                        <div>
+                                            <p class="text-[11px] text-slate-400">オフィスの移転/Wi-Fi構築</p>
+                                            <p class="text-xs font-bold text-brand-navy">回線選定から配線まで一元対応</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Active</span>
+                                </div>
+
+                                <div class="pt-2 flex justify-between items-center text-[11px] text-slate-400">
+                                    <span>対応エンジニアチーム</span>
+                                    <span class="font-semibold text-brand-navy">プロフェッショナルが即日稼働</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section (Our Values / Pain Point Solver) -->
+    <section id="why-us" class="py-24 bg-white border-y border-slate-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20 reveal-element">
+                <span class="text-xs font-bold tracking-widest text-brand-gold uppercase bg-brand-goldLight px-4 py-1.5 rounded-full">なぜ私たちが選ばれるのか</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
+                    もうITの課題で頭を悩ませる必要はありません
+                </h2>
+                <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+                    企業経営の生命線であるIT環境。圧倒的なノウハウと柔軟な対応力で、TeamZeroが貴社の専任IT部門としてビジネスの成長を支援します。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-xl bg-white premium-border hover:border-brand-gold/30 premium-shadow premium-shadow-hover reveal-element">
+                    <div class="w-12 h-12 rounded-lg bg-brand-navy/5 text-brand-navy flex items-center justify-center mb-6">
+                        <i data-lucide="database" class="w-6 h-6 transition-transform duration-500 hover:scale-110"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-3">圧倒的な「技術領域の広さ」</h3>
+                    <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+                        サーバー構築、セキュリティ診断、ネットワーク配線、PCキッティング、さらにはクラウドの導入やバイリンガル対応まで、ITに関することなら本当に「何でも」ご相談いただけます。
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 rounded-xl bg-white premium-border hover:border-brand-gold/30 premium-shadow premium-shadow-hover reveal-element" style="transition-delay: 150ms;">
+                    <div class="w-12 h-12 rounded-lg bg-brand-navy/5 text-brand-navy flex items-center justify-center mb-6">
+                        <i data-lucide="award" class="w-6 h-6 transition-transform duration-500 hover:scale-110"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-3">一流のエンジニアをアサイン</h3>
+                    <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+                        厳しい基準をクリアしたプロフェッショナルが御社をサポート。スキル不足の心配はゼロです。必要に応じて常駐サポートやバイリンガルでのやり取りも対応。
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 rounded-xl bg-white premium-border hover:border-brand-gold/30 premium-shadow premium-shadow-hover reveal-element" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-lg bg-brand-navy/5 text-brand-navy flex items-center justify-center mb-6">
+                        <i data-lucide="check-square" class="w-6 h-6 transition-transform duration-500 hover:scale-110"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-3">「まるごと請負」で手間ゼロ</h3>
+                    <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+                        依頼主様は指示を出すだけ。新入社員用のキッティング、定期メンテナンス、オフィスの移転やVPN構築まで、要件定義から実作業まで一気通貫で代行します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Dashboard Section -->
+    <section id="services" class="py-24 bg-brand-bgLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal-element">
+                <span class="text-xs font-bold tracking-widest text-brand-gold uppercase bg-brand-goldLight px-4 py-1.5 rounded-full">サービス紹介</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
+                    対応不可能な領域はありません
+                </h2>
+                <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+                    PCのキッティングや問い合わせ対応などの「日常業務」から、サーバー構築やセキュリティ導入などの「基盤構築」、移転対応やコンサルといった「戦略・大仕事」まで網羅します。
+                </p>
+            </div>
+
+            <!-- Tab Buttons Container -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 max-w-5xl mx-auto reveal-element">
+                <button onclick="switchTab('all')" id="tab-all" class="tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-brand-navy text-white shadow-sm">
+                    全領域を網羅
+                </button>
+                <button onclick="switchTab('support')" id="tab-support" class="tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-white text-slate-500 hover:text-brand-navy premium-border shadow-sm">
+                    <i data-lucide="headphones" class="w-4 h-4 inline-block mr-1"></i> ITサポート・ヘルプ・キッティング
+                </button>
+                <button onclick="switchTab('infrastructure')" id="tab-infrastructure" class="tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-white text-slate-500 hover:text-brand-navy premium-border shadow-sm">
+                    <i data-lucide="server" class="w-4 h-4 inline-block mr-1"></i> インフラ・ネットワーク・サーバー
+                </button>
+                <button onclick="switchTab('cloud')" id="tab-cloud" class="tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-white text-slate-500 hover:text-brand-navy premium-border shadow-sm">
+                    <i data-lucide="cloud" class="w-4 h-4 inline-block mr-1"></i> クラウド・ホスティング・セキュリティ
+                </button>
+                <button onclick="switchTab('pm')" id="tab-pm" class="tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-white text-slate-500 hover:text-brand-navy premium-border shadow-sm">
+                    <i data-lucide="milestone" class="w-4 h-4 inline-block mr-1"></i> プロジェクト管理・オフィス移転・グローバル
+                </button>
+            </div>
+
+            <!-- Tab Content Grid -->
+            <div id="service-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity duration-300">
+                
+                <!-- Category: ITサポート・ヘルプ・キッティング & IT資産管理 -->
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="support">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="headphones" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">ITアウトソーシング・ヘルプ</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> ITエンジニアの定期メンテナンス訪問</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> IT業務、運用管理請負</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 社内ヘルプデスク業務請負</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> IT技術者常駐</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> エンドユーザーHELPデスク、リモート対応</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="support">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="monitor" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">クライアント管理 & キッティング</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 新入社員・既存社員用PCセットアップとデータ移行</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 予備PCメンテナンス、アプリインストール/設定</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> プリンタ設定、認証カード設定</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> キッティングイメージ作成・展開・展開手順書作成</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> リモートでのキッティング作業、修理・代替機手配</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="support">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="clipboard-list" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">IT資産管理</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 資産管理ツール導入支援（LanScope/Lansweeper等）</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 資産管理ツールの運用・設定管理</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> IT機器管理台帳作成、最新化サポート</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> ライフサイクルに応じた機器廃棄・リプレイス計画</li>
+                    </ul>
+                </div>
+
+                <!-- Category: インフラ・ネットワーク・サーバー -->
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="infrastructure">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="network" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">ネットワーク構築・保守</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 社内ネットワーク・Wi-Fi構築・導入サポート</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> ネットワーク機器（Cisco/YAMAHA/Aruba等）の運用管理</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 速度遅延など障害の徹底調査、改善提案</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 障害発生時の1次原因切り分け・復旧・保守対応</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="infrastructure">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="server" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">サーバー設計・構築</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> Windows Server構築支援（AD、DNS、ファイルサーバー）</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> VMware等の仮想化サーバー構築支援・運用サポート</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> データセンターハウジングサポート（ラック設置調整）</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> サーバーリプレイス・保守契約期限管理</li>
+                    </ul>
+                </div>
+
+                <!-- Category: クラウド・ホスティング・セキュリティ -->
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="cloud">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="cloudy" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">クラウド導入 & ホスティング</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> Google Workspace / Microsoft 365 導入支援と運用</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> オンプレミスから各種パブリッククラウドへの移行</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 独自ドメイン・レンタルサーバー初期設定・メールアカウント追加・削除</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> SSLサーバー証明書取得、定期更新サポート</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="cloud">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">トータルセキュリティ</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 各種ウイルス対策（EDR/アンチウイルス）導入支援、監視管理</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> UTM（統合脅威管理）装置の導入・ポリシー設定・保守</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 社内ネットワーク、サーバーのセキュリティ脆弱性診断</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> セキュリティインシデントへの初動対応・解析サポート</li>
+                    </ul>
+                </div>
+
+                <!-- Category: プロジェクト管理・オフィス移転・グローバル -->
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="pm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="combine" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">ITコンサル & プロジェクト管理</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> ITインフラ設計からシステム導入コンサルティング</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 新システム・クラウド製品・基幹ソフト等の導入プロジェクト支援</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> データセンター新規構築・引っ越しに伴うマネジメント</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> IT予算策定のサポートやベンダーコントロール</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="pm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">オフィス移転時インフラサポート</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 新オフィスのインターネット回線アドバイス、手配窓口代行</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 拠点間VPN構築、外部からのセキュアVPN接続環境構築</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> Wi-Fiアクセスポイント設定、配線配置計画の策定</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 物理的なLAN配線敷設工事の設計・指示・立会い管理</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> オフィス移転プロジェクトにおけるITトータルマネジメント</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white p-6 rounded-xl premium-border premium-shadow reveal-element" data-category="pm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-brand-navy"><i data-lucide="languages" class="w-5 h-5"></i></div>
+                        <h3 class="font-bold text-sm text-brand-navy">バイリンガルサポート</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-xs text-slate-500">
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 海外本社IT部門とのやり取り・要件のヒアリング代行</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 英語のITドキュメント、ポリシーの日本語への解釈と展開</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> グローバル共通システム導入時の国内拠点ブリッジ支援</li>
+                        <li class="flex items-start"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold mr-2 mt-0.5 shrink-0"></i> 海外拠点展開・海外調達ITシステムの動作検証</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnose System Section (Interactive Diagnostic Tool) -->
+    <section id="diagnose" class="py-24 bg-brand-navy text-white relative overflow-hidden">
+        <!-- Floating Subtle Orbs in Dark Section -->
+        <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 reveal-element">
+                <span class="text-xs font-bold tracking-widest text-brand-gold uppercase bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">無料診断</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
+                    御社の「情シス不足度」チェック
+                </h2>
+                <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+                    当てはまる項目を選択し、最後に診断するボタンを押してください。自社のリスクを瞬時に可視化します。
+                </p>
+            </div>
+
+            <!-- Form Card Wrapper -->
+            <div class="bg-white/[0.03] rounded-2xl border border-white/10 p-6 md:p-10 shadow-xl backdrop-blur-md reveal-element">
+                <div class="space-y-6" id="diagnostic-form">
+                    
+                    <!-- Question 1 -->
+                    <div class="transition-all duration-300">
+                        <p class="text-sm font-bold text-white mb-3">Q1. 社内のPCやIT資産はどのように管理されていますか?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q1" value="0" class="mr-3 accent-brand-gold" checked>
+                                <span class="text-xs">台帳で適切に管理</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q1" value="2" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">Excel等があるが曖昧</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q1" value="4" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">全く管理していない</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="transition-all duration-300">
+                        <p class="text-sm font-bold text-white mb-3">Q2. 社員からのIT機器の問い合わせ対応は誰が行っていますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q2" value="0" class="mr-3 accent-brand-gold" checked>
+                                <span class="text-xs">専任の情シスが即対応</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q2" value="2" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">総務やITが得意な人が兼務</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q2" value="4" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">各自で解決 / 放置気味</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="transition-all duration-300">
+                        <p class="text-sm font-bold text-white mb-3">Q3. 社内ネットワークやサーバーのセキュリティ対策、脆弱性診断は？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q3" value="0" class="mr-3 accent-brand-gold" checked>
+                                <span class="text-xs">定期的な診断と対策済</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q3" value="2" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">導入時のままで現状不明</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q3" value="4" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">何も行っていない</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="transition-all duration-300">
+                        <p class="text-sm font-bold text-white mb-3">Q4. クラウド化やオフィス移転、VPN接続などの大仕事がある時、どうしていますか？</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q4" value="0" class="mr-3 accent-brand-gold" checked>
+                                <span class="text-xs">問題なく設計しリード可能</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q4" value="2" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">手探りで進め非効率気味</span>
+                            </label>
+                            <label class="flex items-center p-4 rounded-xl border border-white/5 hover:border-brand-gold/40 cursor-pointer transition-all bg-white/[0.02] hover:bg-white/[0.05]">
+                                <input type="radio" name="q4" value="4" class="mr-3 accent-brand-gold">
+                                <span class="text-xs">何が必要かもわからない</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 text-center">
+                        <button onclick="calculateRisk()" class="w-full md:w-auto px-10 h-13 rounded-lg text-white bg-brand-gold hover:bg-white hover:text-brand-navy font-bold text-xs tracking-wider transition-all duration-500 shadow-md">
+                            <i data-lucide="bar-chart-2" class="w-4 h-4 inline-block mr-2"></i> 診断結果を表示する
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Area (Hidden by Default) -->
+                <div id="diagnostic-result" class="hidden space-y-6 text-center py-6 transition-all duration-700 opacity-0 transform translate-y-4">
+                    <h3 class="text-lg font-bold tracking-wider text-white">診断結果</h3>
+                    
+                    <div class="inline-flex items-center justify-center w-32 h-32 rounded-full border-2 border-dashed relative mb-2 pulse-gold-active" id="result-ring">
+                        <span class="text-3xl font-bold text-white" id="result-score">0%</span>
+                    </div>
+
+                    <div class="max-w-md mx-auto space-y-2">
+                        <h4 class="text-base font-bold text-brand-gold" id="result-title">要注意レベル</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed" id="result-desc">
+                            現在、社内でのIT負荷が限界に達しつつあります。トラブル発生時に本来の業務が停止する危険性があります。
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-xl max-w-lg mx-auto text-left">
+                        <p class="text-[10px] text-brand-gold font-bold mb-1 uppercase tracking-widest">推奨プラン</p>
+                        <p class="text-xs font-bold text-white" id="result-solution">定期メンテナンス ＋ スロット構築支援</p>
+                        <p class="text-[10px] text-slate-400 mt-2">貴社の現在の状況にマッチした柔軟なサポート体制をご提案できます。お気軽にお問い合わせください。</p>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="resetDiagnose()" class="px-6 h-11 text-xs font-bold tracking-wider text-slate-300 hover:text-white transition-colors">
+                            やり直す
+                        </button>
+                        <a href="#contact" class="px-8 h-11 flex items-center justify-center rounded-lg bg-brand-gold hover:bg-white hover:text-brand-navy text-white font-bold text-xs tracking-wider transition-all duration-300">
+                            この結果で無料相談する <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Flow Section -->
+    <section id="flow" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20 reveal-element">
+                <span class="text-xs font-bold tracking-widest text-brand-gold uppercase bg-brand-goldLight px-4 py-1.5 rounded-full">ご支援フロー</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
+                    ご相談からスピード開始までの4ステップ
+                </h2>
+                <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+                    面倒な段取りは一切ありません。御社のIT事情を迅速にキャッチアップし、スムーズに業務を開始します。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+                <!-- Step 1 -->
+                <div class="relative flex flex-col items-center text-center reveal-element">
+                    <div class="w-12 h-12 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold text-sm mb-6 transition-transform duration-500 hover:scale-110 shadow-sm">
+                        01
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-navy mb-2">お問い合わせ</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed px-2">
+                        下部フォームよりお気軽にご連絡ください。TeamZeroの担当者が折り返しご連絡します。
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative flex flex-col items-center text-center reveal-element" style="transition-delay: 150ms;">
+                    <div class="w-12 h-12 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold text-sm mb-6 transition-transform duration-500 hover:scale-110 shadow-sm">
+                        02
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-navy mb-2">現状把握・ヒアリング</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed px-2">
+                        現在お使いの機器、ライセンス、管理体制などの課題点をざっくばらんにお伺いします。
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative flex flex-col items-center text-center reveal-element" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold text-sm mb-6 transition-transform duration-500 hover:scale-110 shadow-sm">
+                        03
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-navy mb-2">最適プランのご提案</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed px-2">
+                        常駐・定期訪問・スポット対応など、無駄のない最適な体制と見積もりを提示します。
+                    </p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative flex flex-col items-center text-center reveal-element" style="transition-delay: 450ms;">
+                    <div class="w-12 h-12 rounded-lg bg-brand-gold text-white flex items-center justify-center font-bold text-sm mb-6 transition-transform duration-500 hover:scale-110 shadow-sm">
+                        04
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-navy mb-2">サービス開始</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed px-2">
+                        キッティングや台帳作成など、すぐに効果の出る初期整理から迅速に着手します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-brand-bgLight border-t border-slate-200/40 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16 reveal-element">
+                <span class="text-xs font-bold tracking-widest text-brand-gold uppercase bg-brand-goldLight px-4 py-1.5 rounded-full">よくあるご質問</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy tracking-tight">FAQ</h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl premium-border premium-shadow cursor-pointer transition-all duration-300 hover:border-brand-gold/20 reveal-element" onclick="toggleFaq(1)">
+                    <div class="flex items-center justify-between p-6">
+                        <h3 class="font-bold text-brand-navy text-xs sm:text-sm">Q. 本当に全てのITサポートを任せられますか？</h3>
+                        <i data-lucide="chevron-down" id="faq-icon-1" class="w-4 h-4 text-slate-400 transition-transform duration-500"></i>
+                    </div>
+                    <div id="faq-ans-1" class="faq-transition max-h-0 opacity-0 overflow-hidden px-6 text-slate-500 text-xs sm:text-sm leading-relaxed border-t border-slate-50/0 pt-0">
+                        <div class="pb-6 pt-4 border-t border-slate-100">
+                            はい、可能です。新入社員用のPCのセッティングやプリンタ設定などの日常的なクライアントサポートから、Wi-Fiの構築、仮想サーバー構築、さらにはオフィスの移転や海外部門とのやり取り（バイリンガル対応）まで包括的にサポートいたします。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl premium-border premium-shadow cursor-pointer transition-all duration-300 hover:border-brand-gold/20 reveal-element" onclick="toggleFaq(2)">
+                    <div class="flex items-center justify-between p-6">
+                        <h3 class="font-bold text-brand-navy text-xs sm:text-sm">Q. 契約形態はどのようなものがありますか？</h3>
+                        <i data-lucide="chevron-down" id="faq-icon-2" class="w-4 h-4 text-slate-400 transition-transform duration-500"></i>
+                    </div>
+                    <div id="faq-ans-2" class="faq-transition max-h-0 opacity-0 overflow-hidden px-6 text-slate-500 text-xs sm:text-sm leading-relaxed border-t border-slate-50/0 pt-0">
+                        <div class="pb-6 pt-4 border-t border-slate-100">
+                            定期的なご訪問を伴う「定期メンテナンス・運用管理請負」、障害時のみ対応する「スポットサポート」、社内にエンジニアを置く「IT技術者常駐」、遠隔でいつでも社員様からの問い合わせに答える「ヘルプデスク請負」など、ご要望とご予算に合わせて柔軟にアレンジ可能です。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl premium-border premium-shadow cursor-pointer transition-all duration-300 hover:border-brand-gold/20 reveal-element" onclick="toggleFaq(3)">
+                    <div class="flex items-center justify-between p-6">
+                        <h3 class="font-bold text-brand-navy text-xs sm:text-sm">Q. 英語でのやり取りやグローバルな要件にも対応できますか？</h3>
+                        <i data-lucide="chevron-down" id="faq-icon-3" class="w-4 h-4 text-slate-400 transition-transform duration-500"></i>
+                    </div>
+                    <div id="faq-ans-3" class="faq-transition max-h-0 opacity-0 overflow-hidden px-6 text-slate-500 text-xs sm:text-sm leading-relaxed border-t border-slate-50/0 pt-0">
+                        <div class="pb-6 pt-4 border-t border-slate-100">
+                            はい。バイリンガルITエンジニアが在籍しておりますので、海外本社IT部門との英語でのシステム要件定義の橋渡しや、英語資料、共通システムの日本へのローカライズ設定、展開などをスムーズにこなすことができます。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-xl premium-border premium-shadow cursor-pointer transition-all duration-300 hover:border-brand-gold/20 reveal-element" onclick="toggleFaq(4)">
+                    <div class="flex items-center justify-between p-6">
+                        <h3 class="font-bold text-brand-navy text-xs sm:text-sm">Q. 障害対応のサポートや1次切り分けは迅速に行ってくれますか？</h3>
+                        <i data-lucide="chevron-down" id="faq-icon-4" class="w-4 h-4 text-slate-400 transition-transform duration-500"></i>
+                    </div>
+                    <div id="faq-ans-4" class="faq-transition max-h-0 opacity-0 overflow-hidden px-6 text-slate-500 text-xs sm:text-sm leading-relaxed border-t border-slate-50/0 pt-0">
+                        <div class="pb-6 pt-4 border-t border-slate-100">
+                            はい、障害発生時はリモートツールを使用し速やかに1次原因（ネットワークなのか、サーバーなのか、アプリなのか）を切り分けます。原因特定後は迅速に復旧作業や代替機の設定、各種回線ベンダー・機器保守業者への手配指示を代行いたします。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-24 bg-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 reveal-element">
+                <span class="text-xs font-bold tracking-widest text-brand-navy uppercase bg-slate-100 px-4 py-1.5 rounded-full">お問い合わせ</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
+                    無料個別相談フォーム
+                </h2>
+                <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+                    IT全般の課題整理から、具体的な見積り作成まで親身にお応えします。
+                </p>
+            </div>
+
+            <!-- Form Body -->
+            <div class="bg-brand-bgLight premium-border p-6 md:p-10 rounded-2xl premium-shadow reveal-element">
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-navy uppercase tracking-wider mb-2">会社名 *</label>
+                            <input type="text" required class="w-full h-11 px-4 rounded-lg border border-slate-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none bg-white transition-all duration-300 text-xs" placeholder="株式会社サンプル">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-navy uppercase tracking-wider mb-2">お名前 *</label>
+                            <input type="text" required class="w-full h-11 px-4 rounded-lg border border-slate-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none bg-white transition-all duration-300 text-xs" placeholder="山田 太郎">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-navy uppercase tracking-wider mb-2">メールアドレス *</label>
+                            <input type="email" required class="w-full h-11 px-4 rounded-lg border border-slate-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none bg-white transition-all duration-300 text-xs" placeholder="example@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-navy uppercase tracking-wider mb-2">お電話番号</label>
+                            <input type="tel" class="w-full h-11 px-4 rounded-lg border border-slate-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none bg-white transition-all duration-300 text-xs" placeholder="03-1234-5678">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-brand-navy uppercase tracking-wider mb-2">ご希望の対応範囲（複数選択可）</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <label class="flex items-center text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                                <input type="checkbox" class="mr-2 accent-brand-navy"> ヘルプデスク・PC対応
+                            </label>
+                            <label class="flex items-center text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                                <input type="checkbox" class="mr-2 accent-brand-navy"> サーバー・インフラ・VPN
+                            </label>
+                            <label class="flex items-center text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                                <input type="checkbox" class="mr-2 accent-brand-navy"> セキュリティ・脆弱性診断
+                            </label>
+                            <label class="flex items-center text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                                <input type="checkbox" class="mr-2 accent-brand-navy"> 資産管理・キッティング
+                            </label>
+                            <label class="flex items-center text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                                <input type="checkbox" class="mr-2 accent-brand-navy"> オフィス移転・回線構築
+                            </label>
+                            <label class="flex items-center text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                                <input type="checkbox" class="mr-2 accent-brand-navy"> 英語・グローバルサポート
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-brand-navy uppercase tracking-wider mb-2">ご相談内容 *</label>
+                        <textarea required rows="5" class="w-full p-4 rounded-lg border border-slate-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none bg-white transition-all duration-300 text-xs" placeholder="現在の情シス不足の状況や、ご期待される業務などをご自由にご記入ください。"></textarea>
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <button type="submit" class="w-full sm:w-auto px-12 h-14 rounded-lg text-white bg-brand-navy hover:bg-brand-gold font-bold text-xs tracking-wider transition-all duration-500 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            上記の内容で送信する
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Custom Modal for Success Message (Enhanced Animated Pop) -->
+                <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-navy/25 backdrop-blur-sm transition-all duration-300">
+                    <div class="bg-white p-8 rounded-2xl max-w-sm w-full premium-shadow premium-border text-center space-y-4 transform transition-all scale-95 duration-300" id="successBox">
+                        <div class="w-12 h-12 rounded-full bg-slate-50 text-brand-gold flex items-center justify-center mx-auto">
+                            <i data-lucide="check" class="w-6 h-6 animate-bounce"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-brand-navy">お問い合わせ完了</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            お送りいただいたメッセージは正常に送信されました。TeamZeroの担当エンジニアより迅速にご連絡いたします。
+                        </p>
+                        <button onclick="closeSuccessModal()" class="w-full h-11 bg-brand-navy text-white font-bold rounded-lg text-xs hover:bg-brand-gold transition-colors duration-300">
+                            閉じる
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white">
+                            <i data-lucide="cpu" class="w-5 h-5 text-brand-gold animate-pulse"></i>
+                        </div>
+                        <span class="text-lg font-bold tracking-wider text-white">TeamZero</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 max-w-sm leading-relaxed">
+                        あらゆる情シス不足を解決し、企業のIT基盤を守るプロフェッショナル集団。豊富な知識とスキルであらゆるトラブルに対応します。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-brand-gold mb-4">サービス領域</h4>
+                    <ul class="space-y-2 text-[11px] text-slate-400">
+                        <li>ITサポート & 常駐運用</li>
+                        <li>サーバー・ネットワーク構築</li>
+                        <li>キッティングイメージ展開</li>
+                        <li>トータルセキュリティ脆弱性診断</li>
+                        <li>バイリンガルグローバルサポート</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-brand-gold mb-4">お問い合わせ</h4>
+                    <ul class="space-y-2 text-[11px] text-slate-400">
+                        <li>営業時間：平日 9:00 - 18:00</li>
+                        <li>お電話：03-6667-8190</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[10px] text-slate-500">
+                <span>&copy; 2026 TeamZero INC. All Rights Reserved.</span>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">プライバシーポリシー</a>
+                    <a href="#" class="hover:text-white transition-colors">情報セキュリティ基本方針</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Operations -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // -------------------------------------------------------------
+        // Background Particle Canvas (Consteallation / Connections)
+        // -------------------------------------------------------------
+        const canvas = document.getElementById('heroCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        let mouse = { x: null, y: null, radius: 100 };
+
+        function initCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            particlesArray = [];
+            
+            let numberOfParticles = Math.min(60, Math.floor((canvas.width * canvas.height) / 12000));
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = Math.random() * 2 + 1;
+                let x = Math.random() * (canvas.width - size * 2) + size;
+                let y = Math.random() * (canvas.height - size * 2) + size;
+                let directionX = (Math.random() * 0.4) - 0.2;
+                let directionY = (Math.random() * 0.4) - 0.2;
+                let color = '#B8924E'; // Gold color
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                
+                // Mouse interaction attraction
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < mouse.radius) {
+                    if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                        this.x += 1;
+                    }
+                    if (mouse.x > this.x && this.x > this.size * 10) {
+                        this.x -= 1;
+                    }
+                    if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                        this.y += 1;
+                    }
+                    if (mouse.y > this.y && this.y > this.size * 10) {
+                        this.y -= 1;
+                    }
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(184, 146, 78, ${opacityValue * 0.08})`; // Elegant low contrast lines
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('mousemove', function(event) {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = event.clientX - rect.left;
+            mouse.y = event.clientY - rect.top;
+        });
+
+        window.addEventListener('mouseout', function() {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        window.addEventListener('resize', function() {
+            initCanvas();
+        });
+
+        // Start background visual on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initCanvas();
+            animateCanvas();
+            initScrollReveal();
+        });
+
+
+        // -------------------------------------------------------------
+        // Scroll Reveal Animations using Intersection Observer
+        // -------------------------------------------------------------
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+
+        // -------------------------------------------------------------
+        // Drawer Menu & Scroll Header Styling
+        // -------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                header.classList.add('shadow-md', 'bg-brand-bgLight/95', 'py-1');
+                header.classList.remove('bg-brand-bgLight/80');
+            } else {
+                header.classList.remove('shadow-md', 'py-1');
+                header.classList.add('bg-brand-bgLight/80');
+            }
+        });
+
+
+        // -------------------------------------------------------------
+        // Smooth FAQ Accordion Mechanics
+        // -------------------------------------------------------------
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-ans-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (answer.classList.contains('opacity-0')) {
+                // Open: Calculate and set max-height, fade in
+                answer.classList.remove('hidden');
+                answer.style.maxHeight = '0px';
+                
+                // Allow browser to calculate heights
+                setTimeout(() => {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    answer.classList.remove('opacity-0');
+                    icon.style.transform = 'rotate(180deg)';
+                }, 10);
+            } else {
+                // Close: Contract height, fade out
+                answer.style.maxHeight = '0px';
+                answer.classList.add('opacity-0');
+                icon.style.transform = 'rotate(0deg)';
+                
+                setTimeout(() => {
+                    answer.classList.add('hidden');
+                }, 400); // Syncs with transition duration
+            }
+        }
+
+
+        // -------------------------------------------------------------
+        // Services Filter Mechanics
+        // -------------------------------------------------------------
+        function switchTab(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if (btn.id === `tab-${category}`) {
+                    btn.className = "tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-brand-navy text-white shadow-sm";
+                } else {
+                    btn.className = "tab-btn px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 bg-white text-slate-500 hover:text-brand-navy premium-border shadow-sm";
+                }
+            });
+
+            const cards = document.querySelectorAll('.service-card');
+            const grid = document.getElementById('service-grid');
+            
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                cards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category');
+                    if (category === 'all' || cardCat === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+
+        // -------------------------------------------------------------
+        // Diagnose Logic & Rolling Score Effect
+        // -------------------------------------------------------------
+        function calculateRisk() {
+            const q1 = parseInt(document.querySelector('input[name="q1"]:checked').value);
+            const q2 = parseInt(document.querySelector('input[name="q2"]:checked').value);
+            const q3 = parseInt(document.querySelector('input[name="q3"]:checked').value);
+            const q4 = parseInt(document.querySelector('input[name="q4"]:checked').value);
+
+            const total = q1 + q2 + q3 + q4;
+            const targetPercentage = Math.round((total / 16) * 100);
+
+            let title = "";
+            let description = "";
+            let solution = "";
+            let ringColorClass = "";
+
+            if (targetPercentage <= 25) {
+                title = "健全なIT稼働レベル";
+                description = "現状、一定のセキュリティ体制や管理が出来ています。しかし、予備PCのキッティングやクラウド化、オフィスの移転など、スポットの大きな課題のみアウトソーシングすることでさらに効率化を図れます。";
+                solution = "ITコンサルティング ＆ スポット・キッティング対応（TeamZero）";
+                ringColorClass = "border-emerald-500 text-emerald-500";
+            } else if (targetPercentage <= 65) {
+                title = "要注意：ひとり情シス・兼務限界レベル";
+                description = "現在、何とか運用できていますが、担当者の負荷が高すぎるか、ブラックボックス化しています。退職リスクやトラブル時のダウンタイム発生リスクが極めて高い状態です。";
+                solution = "定期メンテナンス ＋ 社内ヘルプデスクの一部請負（TeamZero）";
+                ringColorClass = "border-brand-gold text-brand-gold";
+            } else {
+                title = "危険：情シス不在・セキュリティ崩壊リスク";
+                description = "社内ITの管理が放置されているか、トラブルに対応できるスタッフが皆無な状態です。ウイルス感染やネットワーク遅延、新入社員受入時のPCセットアップ遅延が経営の足を引っ張っています。早急なプロの介入が必要です。";
+                solution = "ITアウトソーシング ＋ 脆弱性診断・UTM導入パッケージ（TeamZero）";
+                ringColorClass = "border-rose-500 text-rose-500";
+            }
+
+            // Animate transition of form to results layout
+            const form = document.getElementById('diagnostic-form');
+            const result = document.getElementById('diagnostic-result');
+
+            form.style.opacity = '0';
+            form.style.transform = 'translateY(-10px)';
+            form.style.transition = 'all 0.4s ease';
+
+            setTimeout(() => {
+                form.classList.add('hidden');
+                result.classList.remove('hidden');
+                
+                // Triggers structural transition
+                setTimeout(() => {
+                    result.style.opacity = '1';
+                    result.style.transform = 'translateY(0)';
+                    
+                    // Count-up for Diagnose Score
+                    let currentScore = 0;
+                    const scoreElement = document.getElementById('result-score');
+                    const interval = setInterval(() => {
+                        currentScore += 2;
+                        if (currentScore >= targetPercentage) {
+                            scoreElement.textContent = `${targetPercentage}%`;
+                            clearInterval(interval);
+                        } else {
+                            scoreElement.textContent = `${currentScore}%`;
+                        }
+                    }, 20);
+                }, 50);
+            }, 400);
+
+            // Populate localized variables
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-desc').textContent = description;
+            document.getElementById('result-solution').textContent = solution;
+
+            const ring = document.getElementById('result-ring');
+            ring.className = `inline-flex items-center justify-center w-32 h-32 rounded-full border-2 border-dashed relative mb-2 ${ringColorClass} pulse-gold-active`;
+        }
+
+        function resetDiagnose() {
+            const form = document.getElementById('diagnostic-form');
+            const result = document.getElementById('diagnostic-result');
+
+            result.style.opacity = '0';
+            result.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                result.classList.add('hidden');
+                form.classList.remove('hidden');
+                setTimeout(() => {
+                    form.style.opacity = '1';
+                    form.style.transform = 'translateY(0)';
+                }, 50);
+            }, 400);
+        }
+
+
+        // -------------------------------------------------------------
+        // Contact Send & Animated Modal System
+        // -------------------------------------------------------------
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            // 送信先メールアドレスを設定
+            const targetEmail = "hiroyasu_nakamichi@teamzero.co.jp";
+            console.log(`お問い合わせ情報を ${targetEmail} 宛てに送信処理します。`);
+            
+            const modal = document.getElementById('successModal');
+            const box = document.getElementById('successBox');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('bg-brand-navy/35');
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            const box = document.getElementById('successBox');
+            
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            modal.classList.remove('bg-brand-navy/35');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('contactForm').reset();
+            }, 300);
+        }
+    </script>
+</body>
+</html>
